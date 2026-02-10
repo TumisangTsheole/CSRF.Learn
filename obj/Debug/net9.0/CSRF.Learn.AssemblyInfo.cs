@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("CSRF.Learn")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+0c909e40fe36ac6e08a0865fbfc7af51c66528c5")]
 [assembly: System.Reflection.AssemblyProductAttribute("CSRF.Learn")]
 [assembly: System.Reflection.AssemblyTitleAttribute("CSRF.Learn")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
