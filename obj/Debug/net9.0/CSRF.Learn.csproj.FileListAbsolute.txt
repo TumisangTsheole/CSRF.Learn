@@ -1,0 +1,14 @@
+/home/blazeuniverse/projects/CSRF.Learn/obj/Debug/net9.0/CSRF.Learn.GeneratedMSBuildEditorConfig.editorconfig
+/home/blazeuniverse/projects/CSRF.Learn/obj/Debug/net9.0/CSRF.Learn.AssemblyInfoInputs.cache
+/home/blazeuniverse/projects/CSRF.Learn/obj/Debug/net9.0/CSRF.Learn.AssemblyInfo.cs
+/home/blazeuniverse/projects/CSRF.Learn/obj/Debug/net9.0/CSRF.Learn.csproj.CoreCompileInputs.cache
+/home/blazeuniverse/projects/CSRF.Learn/bin/Debug/net9.0/CSRF.Learn
+/home/blazeuniverse/projects/CSRF.Learn/bin/Debug/net9.0/CSRF.Learn.deps.json
+/home/blazeuniverse/projects/CSRF.Learn/bin/Debug/net9.0/CSRF.Learn.runtimeconfig.json
+/home/blazeuniverse/projects/CSRF.Learn/bin/Debug/net9.0/CSRF.Learn.dll
+/home/blazeuniverse/projects/CSRF.Learn/bin/Debug/net9.0/CSRF.Learn.pdb
+/home/blazeuniverse/projects/CSRF.Learn/obj/Debug/net9.0/CSRF.Learn.dll
+/home/blazeuniverse/projects/CSRF.Learn/obj/Debug/net9.0/refint/CSRF.Learn.dll
+/home/blazeuniverse/projects/CSRF.Learn/obj/Debug/net9.0/CSRF.Learn.pdb
+/home/blazeuniverse/projects/CSRF.Learn/obj/Debug/net9.0/CSRF.Learn.genruntimeconfig.cache
+/home/blazeuniverse/projects/CSRF.Learn/obj/Debug/net9.0/ref/CSRF.Learn.dll
