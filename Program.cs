@@ -1,6 +1,7 @@
 ﻿using System.Net;
 using System.IO;
 using System.Reflection;
+using System.Diagnostics;
 
 public class Program {
 	public static void Main(String[] args){
@@ -18,11 +19,15 @@ public class Program {
 		Console.WriteLine($"Server Started: Listening on port {PORT}");
 
 		System.IO.Stream output;
-		while (true)
-		{// Wait for a request. There is a non-blocking version -> GetContextAsync()
+		while (true) // After one request is processed, start the porcess over again and wait for another one.
+		{
+		// Wait for a request. There is a non-blocking version -> GetContextAsync()
 		// Will block the program and only run once when a request is recieved then the program will continue
 		HttpListenerContext context = listener.GetContext();
 
+		// Create stopwatch object
+		Stopwatch sw = new Stopwatch();
+		sw.Start();
 		// Process the request
 		HttpListenerRequest request = context.Request;
 
@@ -32,18 +37,30 @@ public class Program {
 		using (Stream input = request.InputStream)
 		{
                 int bytesRead = input.Read(inputBuffer, 0, inputBuffer.Length);
-                Console.WriteLine("Bytes read: " + bytesRead);
 
                 // Print each byte as integer
+
+                Console.WriteLine("---------------------------");
+                Console.WriteLine("Request Payload Analysis");
+                Console.WriteLine("---------------------------");
+                Console.WriteLine("Bytes read: " + bytesRead);
+                Console.WriteLine("---------------------------");
                 Console.WriteLine("Raw bytes:");
                 foreach (byte b in inputBuffer)
                 {
                     Console.Write(b + " ");
                 }
                 Console.WriteLine();
-
+                // Console.WriteLine("---------------------------");
                 String body = System.Text.Encoding.UTF8.GetString(inputBuffer);
-                Console.WriteLine("Decoded string: " + body);
+                Console.WriteLine("Decoded Payload: " + body+"\n");
+                sw.Stop();
+
+                // Print elapsed time
+                Console.WriteLine($"Elapsed: {sw.ElapsedMilliseconds} ms");
+                Console.WriteLine($"Elapsed (ticks): {sw.ElapsedTicks}");
+                Console.WriteLine($"Elapsed (TimeSpan): {sw.Elapsed}");
+                Console.WriteLine("---------------------------");
 
 
 
@@ -54,19 +71,33 @@ public class Program {
 		// Get the metadata type
 		Type type = request.GetType();
 
-		foreach (PropertyInfo prop in type.GetProperties()){
-		//	try{Console.WriteLine($"{prop.Name} = {prop.GetValue(request)}");} catch (Exception e){Console.WriteLine("Exception-----------------------------------");};
-		}
 
-		foreach (FieldInfo field in type.GetFields()){
-			//try{Console.WriteLine($"{field.Name} = {field.GetValue(request)}");} catch (Exception e){Console.WriteLine("Exception-----------------------------------");};
+		//------------------------- Using reflection, attempt to get the fields and properties of the request object
+		// to see what is returned from client side
+
+		// Get each request
+
+		Console.WriteLine("\n---------------------------");
+		Console.WriteLine("Request Headers");
+		Console.WriteLine("---------------------------");
+		foreach (PropertyInfo prop in type.GetProperties()){
+			try{Console.WriteLine($"{prop.Name} = {prop.GetValue(request)}");} catch (Exception e){Console.WriteLine($"Exception: Skipped Field -> {prop.Name}");};
 		}
+		Console.WriteLine("\n---------------------------\nEND OF REQUEST");
+
+		// Get each field
+		// foreach (FieldInfo field in type.GetFields()){
+		// 	try{Console.WriteLine($"{field.Name} = {field.GetValue(request)}");} catch (Exception e){Console.WriteLine("Exception-----------------------------------");};
+		// }
 
 		// Craft the response
 		HttpListenerResponse response = context.Response;
 
+		// Return HTML
 		// string responseString = "<html><body><h1>Hello from your C# server!</h1></body></html>";
-		string responseString = "Hello World";
+
+		// Return TEXT
+		string responseString = "Request Received Succesfully!";
 
 		// Convert the responseString into bytes
 		byte[] buffer = System.Text.Encoding.UTF8.GetBytes(responseString);
@@ -82,5 +113,3 @@ public class Program {
 		}
 	}
 }
-//Protocol version
-//
