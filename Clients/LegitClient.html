@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <title>Legit Frontend</title>
+    </head>
+    <body>
+        <h1>Legit Frontend</h1>
+        <form
+            id="transferForm"
+            method="POST"
+            action="http://localhost:8080/transfer"
+        >
+            <!-- Django-style hidden CSRF token -->
+            <input type="hidden" name="csrf_token" value="PLACEHOLDER_TOKEN" />
+
+            <label>Amount:</label>
+            <input type="text" name="amount" value="100" /><br /><br />
+
+            <label>Recipient:</label>
+            <input type="text" name="to" value="friend" /><br /><br />
+
+            <button type="submit">Send</button>
+        </form>
+
+        <script>
+            // Example: fetch CSRF token from server and inject into hidden input
+            fetch("http://localhost:8080/transfer", { credentials: "include" })
+                .then((res) => res.json())
+                .then((data) => {
+                    document.querySelector("input[name='csrf_token']").value =
+                        data.token;
+                    console.log(`The token value: ${data.token}`);
+                })
+                .catch((err) => console.error("Error fetching token:", err));
+        </script>
+    </body>
+</html>

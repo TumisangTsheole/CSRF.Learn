@@ -1,6 +1,6 @@
 # CSRF & Cookie Demo Server
 
-## 📖 Overview
+## Overview 📖 
 This project started with a simple idea:  
 - Build a minimal **server from scratch** on .NET 9.0.  
 - Create **two clients**:
@@ -11,7 +11,7 @@ The goal was to **see CSRF in action** and understand how cookies, headers, and 
 
 ---
 
-## 🎯 Motivation
+## Motivation 🎯 
 While experimenting, using reflection I was able to see the properties and fields of the request object which
 ### encouraged me to go on a little tangent.
 
@@ -61,7 +61,6 @@ TransportContext = System.Net.HttpListenerRequest+Context
  END OF REQUEST
 
 
-
 # And I discovered:
 
 ## Content-Length and Body Mismatch
@@ -80,8 +79,8 @@ TransportContext = System.Net.HttpListenerRequest+Context
 
 I tested this out by generating a million (~1MB) bytes for the body, and took about ~10secs for the server to process this single request, and the reality check of how import system scalability is for applications with hundreds of thousands to millions of users....
 
-# Try this out yourself
-Run the backend server (or any server that doesn't enforce **request size limits** or **timeouts**) and see how long it takes to process that request
+# Try this out yourself 
+Run the backend server (or any server that doesn't enforce **request size limits** or **timeouts**) and see how long it takes to process that request.
 
 ```bash
 ## 🧪 Testing Commands
@@ -146,7 +145,9 @@ telnet localhost 5000
 socat - TCP:localhost:5000 < payload.txt
 ```
 
-# Cookies and CSRF tokens
+# Cookies and CSRF tokens 🍪
+A shiny coin and a tasty cookie side by side.
+
 I initially encountered this in django **{% CSRF_token %}**
 
 - Cookies aren’t magic — browsers store them with domain/path rules and send them automatically in the `Cookie` header.
@@ -156,7 +157,7 @@ I initially encountered this in django **{% CSRF_token %}**
 
 ---
 
-## 🛡️ What You’ll Learn
+## 🛡️ What I Learned
 - How browsers store cookies and attach them to requests.
 - Why CSRF attacks work when cookies are automatic.
 - How CSRF tokens stop forged requests.
@@ -166,8 +167,8 @@ I initially encountered this in django **{% CSRF_token %}**
 
 ## ⚙️ Project Structure
 - **Server**: custom backend handling requests, cookies, and CSRF validation.
-- **Frontend Client**: HTML + JS app that interacts with the server, including state and CSRF token handling.
-- **Malicious Client**: simulates a hostile site trying to exploit cookies without a valid CSRF token.
+- **Frontend Client** (/Client/LegitClient.html): HTML + JS app that interacts with the server, including state and CSRF token handling.
+- **Malicious Client**(/Client/MaliciousClient.html): simulates a hostile site trying to exploit cookies without a valid CSRF token.
 
 ---
 
@@ -178,3 +179,23 @@ Building from scratch revealed that **web security isn’t magic** — it’s ca
 - Limits and timeouts protect against resource exhaustion.  
 
 System design isn’t optional. It’s survival.
+
+# BTW be sure to toggle this to switch CSRF validation on or off and be sure to modify the host ports in the html files
+
+```csharp
+		bool ValidateCSRF = true; // toggle this to check for CSRF or ignore it.
+```
+
+```html
+fetch("http://localhost:8080/transfer".... (in LegitClient.html)
+
+<form
+    id="attackForm"
+    method="POST"
+    action="http://localhost:8080/transfer"
+> .... (in MaliciousClient.html)
+```
+```html
+<form id="attackForm" method="POST" action="http://localhost:8080/transfer"
+> .... (in MaliciousClient.html)
+```
